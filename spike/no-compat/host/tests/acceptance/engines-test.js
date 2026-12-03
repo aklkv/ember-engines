@@ -102,21 +102,23 @@ module('Acceptance | engines', function (hooks) {
     assert.dom('[data-test-blog-item-models]').hasAttribute('href', '/items/7');
     assert.dom('[data-test-blog-home]').doesNotHaveClass('active', 'without it, home (bound to account) is not active');
 
-    // RouterService#replaceWith goes through transitionTo, so only count replaceWith.
-    let router = this.owner.lookup('service:router');
+    // Counts the router's URL replacements, which every way of replacing ends in.
+    let router = this.owner.lookup('router:main')._routerMicrolib;
     let replaced = 0;
-    let { replaceWith } = router;
-    router.replaceWith = (...args) => (replaced++, replaceWith.apply(router, args));
+    let { replaceURL } = router;
+    router.replaceURL = (...args) => (replaced++, replaceURL.apply(router, args));
     try {
+      replaced = 0;
       await click('[data-test-blog-home-replace]');
-      assert.strictEqual(replaced, 1, '@replace uses replaceWith');
+      assert.strictEqual(replaced, 1, '@replace replaces the URL');
       assert.strictEqual(currentURL(), '/account');
 
       await visit('/blog');
+      replaced = 0;
       await click('[data-test-blog-home]');
-      assert.strictEqual(replaced, 1, 'without @replace it does not');
+      assert.strictEqual(replaced, 0, 'without @replace it does not');
     } finally {
-      router.replaceWith = replaceWith;
+      router.replaceURL = replaceURL;
     }
   });
 
@@ -223,5 +225,8 @@ module('Acceptance | engines', function (hooks) {
     assert.true(loaded('widget'), 'routeless engines are eager');
     assert.dom('[data-test-widget]').exists();
     assert.dom('[data-test-widget-user]').hasText('ada', 'the host session through dependencies.services');
+    assert.dom('[data-test-widget-account]').hasAttribute('href', '/account', 'LinkToExternal in a routeless engine takes host route names');
+    await click('[data-test-widget-account]');
+    assert.strictEqual(currentURL(), '/account');
   });
 });

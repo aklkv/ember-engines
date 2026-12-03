@@ -1,6 +1,5 @@
 import RouterService from '@ember/routing/router-service';
 import { getOwner } from '@ember/owner';
-import { assert } from '@ember/debug';
 import { isDestroying } from '@ember/destroyable';
 import { rootOwner } from '../-private/root-owner.js';
 
@@ -33,16 +32,15 @@ export default class EngineRouterService extends RouterService {
   }
 
   // An external route's name maps to the host route its parent bound it to;
-  // any other name is a route inside the engine.
+  // any other name is a route inside the engine. A routeless engine has no
+  // routes of its own, so there other names are the host's, as v1
+  // <LinkToExternal> treats them.
   qualifyRouteName(name) {
     let externalRoutes = this.#engine._externalRoutes ?? {};
     if (Object.hasOwn(externalRoutes, name)) return externalRoutes[name];
 
     let { mountPoint } = this.#engine;
-    assert(
-      `A routeless engine has no routes of its own, so "${name}" can't be named. Use the *External methods for the host's routes.`,
-      mountPoint,
-    );
+    if (!mountPoint) return name;
     if (name === 'application') return mountPoint;
     return `${mountPoint}.${name}`;
   }

@@ -1,4 +1,5 @@
 import { precompileTemplate } from '@ember/template-compilation';
+import LinkToExternal from 'ember-engines-runtime/components/link-to-external';
 import WidgetUser from '../components/widget-user.gjs';
 
 // {{mount}} calls the engine's `template:application` as a template factory.
@@ -6,6 +7,6 @@ import WidgetUser from '../components/widget-user.gjs';
 // mounted engine's application template can't. emberjs/ember.js#21807, merged
 // but not released yet, allows it; then this can be a .gjs file.
 export default precompileTemplate(
-  '<aside data-test-widget>Widget engine (routeless) for <WidgetUser /></aside>',
-  { strictMode: true, scope: () => ({ WidgetUser }) },
+  '<aside data-test-widget>Widget engine (routeless) for <WidgetUser /> <LinkToExternal @route="account" data-test-widget-account>Account</LinkToExternal></aside>',
+  { strictMode: true, scope: () => ({ LinkToExternal, WidgetUser }) },
 );

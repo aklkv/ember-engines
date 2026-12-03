@@ -73,7 +73,7 @@ module('Integration | engine router service', function (hooks) {
     }
   });
 
-  test('a routeless instance has no current route and no routes to name', async function (assert) {
+  test('a routeless instance has no current route and names the host routes', async function (assert) {
     // What `{{mount}}` builds: no mount point.
     let engine = this.owner.buildChildEngineInstance('blog');
     associateDestroyableChild(this.owner, engine);
@@ -82,7 +82,9 @@ module('Integration | engine router service', function (hooks) {
 
     Object.defineProperty(this.host, 'currentRouteName', { value: 'blog.post', configurable: true });
     assert.strictEqual(router.currentRouteName, null);
-    assert.throws(() => router.urlFor('post'), /A routeless engine has no routes of its own/);
+    assert.strictEqual(router.urlFor('home'), '/', 'external routes still map');
+    assert.strictEqual(router.urlFor('item', 3), '/items/3');
+    assert.throws(() => router.urlFor('post'), /There is no route named post/);
   });
 
   test("the host's route events reach the engine's listeners in Evented's forms", function (assert) {
