@@ -1,4 +1,5 @@
 import { array, hash } from '@ember/helper';
+import { LinkTo } from '@ember/routing';
 import LinkToExternal from 'ember-engines-runtime/components/link-to-external';
 import UiGreeting from 'ui-kit/components/ui-greeting';
 import SessionUser from '../components/session-user.gjs';
@@ -17,6 +18,9 @@ import GoHome from '../components/go-home.gjs';
     <LinkToExternal @route="home" @replace={{true}} data-test-blog-home-replace>Home (replace)</LinkToExternal>
     <LinkToExternal @route="item" @model={{undefined}} data-test-blog-item-loading>Item (loading)</LinkToExternal>
     <LinkToExternal @route="home" target="_blank" data-test-blog-home-blank>Home (new tab)</LinkToExternal>
+    <LinkTo @route="home" data-test-blog-link-to-home>Home (LinkTo)</LinkTo>
+    <LinkTo @route="item" @model="42" data-test-blog-link-to-item>Item 42 (LinkTo)</LinkTo>
+    <LinkTo @route="home" @current-when="other" data-test-blog-link-to-current-when>Home (LinkTo, current-when other)</LinkTo>
     <GoHome />
     {{outlet}}
   </section>

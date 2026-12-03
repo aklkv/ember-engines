@@ -146,6 +146,24 @@ module('Acceptance | engines', function (hooks) {
     }
   });
 
+  test('LinkTo in an engine names external routes through its router service', async function (assert) {
+    await visit('/blog');
+    assert.dom('[data-test-blog-link-to-home]').hasAttribute('href', '/account');
+    assert.dom('[data-test-blog-link-to-item]').hasAttribute('href', '/items/42');
+    assert.dom('[data-test-blog-link-to-current-when]').doesNotHaveClass('active');
+    assert.dom('[data-test-post-link]').hasAttribute('href', '/blog/post/1', 'internal routes are still relative');
+
+    await visit('/blog-two');
+    assert.dom('[data-test-blog-link-to-current-when]').hasClass('active', 'other is bound to blog-two');
+
+    await click('[data-test-comments-link]');
+    assert.dom('[data-test-comments-link-to-home]').hasAttribute('href', '/', 'the nested engine has its own bindings');
+
+    await visit('/blog');
+    await click('[data-test-blog-link-to-home]');
+    assert.strictEqual(currentURL(), '/account');
+  });
+
   test('router-service transitionToExternal follows the binding', async function (assert) {
     await visit('/blog');
     await click('[data-test-go-home]');

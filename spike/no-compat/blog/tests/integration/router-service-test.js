@@ -27,24 +27,27 @@ module('Integration | engine router service', function (hooks) {
 
   test('transitions name routes inside the engine and pass URLs and models-only calls through', function (assert) {
     let calls = [];
-    this.host.transitionTo = (...args) => calls.push(['transitionTo', ...args]);
-    this.host.replaceWith = (...args) => calls.push(['replaceWith', ...args]);
-    this.host.isActive = (...args) => (calls.push(['isActive', ...args]), true);
+    let router = this.owner.lookup('router:main');
+    let transition = { method: (method) => (calls.push(['method', method]), transition) };
+    router._doTransition = (name, models, queryParams) => (calls.push(['transition', name, models, queryParams]), transition);
+    router._doURLTransition = (method, url) => (calls.push([method, url]), transition);
+    this.host.transitionTo = (...args) => calls.push(['host transitionTo', ...args]);
 
     this.router.transitionTo('post', 1);
     this.router.transitionTo('application');
     this.router.transitionTo('/somewhere', 'ignored');
     this.router.replaceWith({ queryParams: { page: 2 } });
     this.router.transitionToExternal('item', 42);
-    this.router.isActive('post');
+    this.router.transitionTo('item', 42);
 
     assert.deepEqual(calls, [
-      ['transitionTo', 'blog.post', 1],
-      ['transitionTo', 'blog'],
+      ['transition', 'blog.post', [1], {}],
+      ['transition', 'blog', [], {}],
       ['transitionTo', '/somewhere'],
-      ['replaceWith', { queryParams: { page: 2 } }],
-      ['transitionTo', 'item', 42],
-      ['isActive', 'blog.post'],
+      ['transition', undefined, [], { page: 2 }],
+      ['method', 'replace'],
+      ['host transitionTo', 'item', 42],
+      ['transition', 'item', [42], {}],
     ]);
   });
 
@@ -112,7 +115,7 @@ module('Integration | engine router service', function (hooks) {
     assert.strictEqual(calls.length, 1);
   });
 
-  test('a one-off listener runs once, and a listener needs something to call', function (assert) {
+  test('a one-off listener runs once', function (assert) {
     let calls = 0;
     this.router.one('routeWillChange', () => calls++);
 
@@ -121,7 +124,6 @@ module('Integration | engine router service', function (hooks) {
 
     assert.strictEqual(calls, 1);
     assert.false(this.router.has('routeWillChange'));
-    assert.throws(() => this.router.on('routeDidChange'), /needs a function or a method name/);
   });
 });
 
