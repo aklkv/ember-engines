@@ -1,37 +1,13 @@
 {
-  "name": "ember-engines-runtime",
-  "version": "0.0.0",
-  "private": true,
+  "name": "ember-engines",
+  "version": "1.0.0",
   "type": "module",
   "keywords": [
     "ember-addon"
   ],
   "exports": {
-    "./engine": {
-      "workspace-source": "./src/engine.js",
-      "default": "./dist/engine.js"
-    },
-    "./define-engines": {
-      "workspace-source": "./src/define-engines.js",
-      "default": "./dist/define-engines.js"
-    },
-    "./external": {
-      "workspace-source": "./src/external.js",
-      "default": "./dist/external.js"
-    },
-    "./components/link-to-external": {
-      "workspace-source": "./src/components/link-to-external.gjs",
-      "default": "./dist/components/link-to-external.js"
-    },
-    "./services/router": {
-      "workspace-source": "./src/services/router.js",
-      "default": "./dist/services/router.js"
-    },
-    "./test-support": {
-      "workspace-source": "./src/test-support.js",
-      "default": "./dist/test-support.js"
-    },
-    "./vite": "./vite.mjs",
+    ".": "./dist/index.js",
+    "./test-support": "./dist/test-support.js",
     "./addon-main.js": "./addon-main.cjs"
   },
   "files": [

@@ -1,7 +1,6 @@
 {
   "name": "classic",
   "version": "0.0.0",
-  "private": true,
   "description": "A v1 engine as most apps have them today, mounted next to the v2 engines in host-compat.",
   "keywords": [
     "ember-addon",
@@ -10,7 +9,7 @@
   "dependencies": {
     "ember-cli-babel": "^8.2.0",
     "ember-cli-htmlbars": "^7.0.1",
-    "ember-engines": "^0.14.0",
+    "ember-engines": "^0.15.0",
     "ember-load-initializers": "^3.0.1",
     "ember-resolver": "^13.3.0"
   },

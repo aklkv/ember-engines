@@ -59,6 +59,19 @@ function registerEngine(owner, engineName) {
   );
 }
 
+// An engine from a `defineEngines()` table registers its bundle where
+// @embroider/router looks for it, not with the asset loader.
+async function loadFromTable(owner, engineName) {
+  let bundle = globalThis._embroiderEngineBundles_?.find((b) =>
+    b.names.includes(engineName),
+  );
+  let resolver = bundle && owner.lookup('resolver:current');
+  if (!resolver?.addModules || resolver.resolve(`engine:${engineName}`)) return;
+
+  let { default: modules } = await bundle.load();
+  resolver.addModules(modules);
+}
+
 async function buildEngineOwner(owner, engineName) {
   let engineInstance;
 
@@ -82,6 +95,9 @@ async function buildEngineOwner(owner, engineName) {
 
 export async function loadEngine(engineName) {
   let { owner } = getContext();
+
+  // Before any registry lookup, which would remember the engine as missing.
+  await loadFromTable(owner, engineName);
 
   if (!ownerHasEngine(owner, engineName)) {
     // ensure that the assets are fully loaded

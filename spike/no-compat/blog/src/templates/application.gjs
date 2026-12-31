@@ -1,5 +1,5 @@
 import { array, hash } from '@ember/helper';
-import LinkToExternal from 'ember-engines-runtime/components/link-to-external';
+import { LinkToExternal } from 'ember-engines';
 import UiGreeting from 'ui-kit/components/ui-greeting';
 import SessionUser from '../components/session-user.gjs';
 import { home, item, other } from '../routes.js';

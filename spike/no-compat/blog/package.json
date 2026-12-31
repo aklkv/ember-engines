@@ -1,7 +1,6 @@
 {
   "name": "blog",
   "version": "0.0.0",
-  "private": true,
   "type": "module",
   "keywords": [
     "ember-addon"
@@ -48,11 +47,11 @@
     "@embroider/addon-shim": "^1.11.0",
     "comments": "workspace:*",
     "decorator-transforms": "^2.4.0",
-    "ember-engines-runtime": "workspace:*",
     "ui-kit": "workspace:*"
   },
   "peerDependencies": {
     "@glimmer/component": "^2.1.1",
+    "ember-engines": "^0.15.0 || ^1.0.0",
     "ember-source": ">=7.2.0"
   },
   "devDependencies": {
@@ -69,6 +68,7 @@
     "@rollup/plugin-babel": "^7.1.0",
     "@tsdown/css": "0.23.7",
     "babel-plugin-ember-template-compilation": "^4.0.1",
+    "ember-engines": "workspace:*",
     "ember-qunit": "^9.1.0",
     "ember-source": "~7.5.0",
     "qunit": "^2.26.0",

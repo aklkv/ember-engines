@@ -1,4 +1,4 @@
-import LinkToExternal from 'ember-engines-runtime/components/link-to-external';
+import { LinkToExternal } from 'ember-engines';
 import SessionUser from '../components/session-user.gjs';
 
 <template>

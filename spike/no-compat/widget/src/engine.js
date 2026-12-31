@@ -1,4 +1,4 @@
-import Engine from 'ember-engines-runtime/engine';
+import { Engine } from 'ember-engines';
 
 (globalThis.__engineLoads ??= []).push('widget');
 

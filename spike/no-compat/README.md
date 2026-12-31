@@ -1,18 +1,25 @@
 # Spike: v2 engines, with and without compat
 
-> **This branch changes how a host lists its engines.** It's a prototype on top of
-> [`spike/no-compat-host`](https://github.com/aklkv/ember-engines/tree/spike/no-compat-host).
-> Start with the host's table in [`host/app/engines.js`](./host/app/engines.js), then
-> [`blog/src/routes.js`](./blog/src/routes.js), [`blog/src/engine.js`](./blog/src/engine.js)
-> and [`runtime/src/define-engines.js`](./runtime/src/define-engines.js).
+> **This branch tries out the move from ember-engines 0.x to the next major.** It's a
+> prototype on top of [`proto/host-table`](https://github.com/aklkv/ember-engines/tree/proto/host-table/spike/no-compat),
+> with [#929](https://github.com/ember-engines/ember-engines/pull/929) merged in.
 >
-> - The host decides what's lazy, and the key in its table is the engine's only name.
-> - Engines declare `requires`, with `external()` references that `<LinkToExternal>`
->   and the router service accept.
-> - `host` and `host-compat` both run this way and pass.
-> - Not converted: blog's own demo app, which doesn't start on this branch, and
->   `suite/`, which still uses the Vite plugin. The rest of this README describes
->   `spike/no-compat-host`.
+> - The next major is `runtime/`, here called `ember-engines` 1.0.0.
+> - The last 0.x minor is `packages/ember-engines`, here 0.15.0. It has the same API at
+>   its index, next to everything v1 has. `scripts/copy-runtime-to-v1.mjs` generates it.
+> - The engines have `"ember-engines": "^0.15.0 || ^1.0.0"` as a peer dependency.
+>
+> This builds and packs both versions, and tests the same engine packages in three apps:
+> compat with a v1 engine on 0.15.0, compat without one on 1.0.0, and no compat on 1.0.0.
+>
+> ```sh
+> pnpm install                      # in the repo's root
+> cd spike/no-compat && pnpm install
+> pnpm test:migration
+> ```
+>
+> Not converted: blog's own demo app and tests, and `suite/`. The rest of this README
+> describes `spike/no-compat-host`, and its commands don't work here.
 
 What a v2 engine and its runtime need so that an app runs them without
 `@embroider/compat`, and so that a compat app can run the same engines during

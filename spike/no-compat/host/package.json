@@ -23,7 +23,7 @@
     "blog": "workspace:*",
     "comments": "workspace:*",
     "decorator-transforms": "^2.4.0",
-    "ember-engines-runtime": "workspace:*",
+    "ember-engines": "^1.0.0",
     "ember-qunit": "^9.1.0",
     "ember-source": "~7.5.0",
     "qunit": "^2.26.0",

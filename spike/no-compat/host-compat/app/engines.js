@@ -1,4 +1,4 @@
-import { defineEngines } from 'ember-engines-runtime/define-engines';
+import { defineEngines } from 'ember-engines';
 import blogRoutes from 'blog/routes';
 import commentsRoutes from 'comments/routes';
 import shopRoutes from 'shop/routes';

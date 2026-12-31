@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
 import { settled, visit } from '@ember/test-helpers';
 import { setupApplicationTest } from 'ember-qunit';
-import Engine from 'ember-engines-runtime/engine';
+import { Engine } from 'ember-engines';
 
 // Engines registered by these tests, with the host's side of their contracts.
 const contracts = {

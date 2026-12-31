@@ -1,4 +1,4 @@
-import Engine from 'ember-engines-runtime/engine';
+import { Engine } from 'ember-engines';
 import './styles.css';
 
 (globalThis.__engineLoads ??= []).push('comments');

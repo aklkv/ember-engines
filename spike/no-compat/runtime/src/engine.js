@@ -58,7 +58,7 @@ class ContractEngineInstance extends EngineInstance {
   #wire() {
     let name = this.base.engineName;
     if (!name) {
-      throw new Error('An engine that extends ember-engines-runtime/engine must set `engineName`.');
+      throw new Error("An engine needs an `engineName`. `defineEngines()` sets it from the host's table.");
     }
 
     let parent = getEngineParent(this);

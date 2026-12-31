@@ -1,4 +1,4 @@
-import Engine from 'ember-engines-runtime/engine';
+import { Engine } from 'ember-engines';
 import * as UiIntl from 'ui-kit/services/ui-intl';
 import { home, item, other } from './routes.js';
 import './styles.scss';

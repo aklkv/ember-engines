@@ -1,7 +1,6 @@
 {
   "name": "widget",
   "version": "0.0.0",
-  "private": true,
   "type": "module",
   "keywords": [
     "ember-addon"
@@ -32,11 +31,11 @@
   },
   "dependencies": {
     "@embroider/addon-shim": "^1.11.0",
-    "decorator-transforms": "^2.4.0",
-    "ember-engines-runtime": "workspace:*"
+    "decorator-transforms": "^2.4.0"
   },
   "peerDependencies": {
     "@glimmer/component": "^2.1.1",
+    "ember-engines": "^0.15.0 || ^1.0.0",
     "ember-source": ">=7.5.0"
   },
   "devDependencies": {
@@ -45,6 +44,7 @@
     "@glimmer/component": "^2.1.1",
     "@rollup/plugin-babel": "^7.1.0",
     "babel-plugin-ember-template-compilation": "^4.0.1",
+    "ember-engines": "workspace:*",
     "ember-source": "~7.5.0",
     "rollup": "^4.63.3"
   }

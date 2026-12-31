@@ -1,5 +1,5 @@
 import { LinkTo } from '@ember/routing';
-import LinkToExternal from 'ember-engines-runtime/components/link-to-external';
+import { LinkToExternal } from 'ember-engines';
 import LoadedChunks from '../components/loaded-chunks.gjs';
 
 <template>

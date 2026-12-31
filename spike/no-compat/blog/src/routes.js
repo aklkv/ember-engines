@@ -1,4 +1,4 @@
-import { external } from 'ember-engines-runtime/external';
+import { external } from 'ember-engines';
 
 export const home = external();
 export const item = external('item_id');
