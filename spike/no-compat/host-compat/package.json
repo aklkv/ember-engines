@@ -24,6 +24,7 @@
     "babel-plugin-ember-template-compilation": "^4.0.1",
     "blog": "workspace:*",
     "classic": "workspace:*",
+    "comments": "workspace:*",
     "decorator-transforms": "^2.4.0",
     "ember-cli": "~7.3.0",
     "ember-engines": "^0.14.0",

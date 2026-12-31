@@ -1,5 +1,6 @@
 import Engine from 'ember-engines-runtime/engine';
 import * as UiIntl from 'ui-kit/services/ui-intl';
+import { home, item, other } from './routes.js';
 import './styles.scss';
 
 (globalThis.__engineLoads ??= []).push('blog');
@@ -14,7 +15,5 @@ export default class BlogEngine extends Engine {
     './services/ui-intl': UiIntl,
   };
 
-  engineName = 'blog';
-
-  dependencies = { services: ['session'], externalRoutes: ['home', 'item', 'other'] };
+  requires = { services: ['session'], externalRoutes: { home, item, other } };
 }

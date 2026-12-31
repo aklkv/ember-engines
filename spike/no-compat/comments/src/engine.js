@@ -8,7 +8,5 @@ export default class CommentsEngine extends Engine {
     eager: true,
   });
 
-  engineName = 'comments';
-
-  dependencies = { services: ['session'], externalRoutes: ['home'] };
+  requires = { services: ['session'], externalRoutes: ['home'] };
 }

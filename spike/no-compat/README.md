@@ -1,5 +1,19 @@
 # Spike: v2 engines, with and without compat
 
+> **This branch changes how a host lists its engines.** It's a prototype on top of
+> [`spike/no-compat-host`](https://github.com/aklkv/ember-engines/tree/spike/no-compat-host).
+> Start with the host's table in [`host/app/engines.js`](./host/app/engines.js), then
+> [`blog/src/routes.js`](./blog/src/routes.js), [`blog/src/engine.js`](./blog/src/engine.js)
+> and [`runtime/src/define-engines.js`](./runtime/src/define-engines.js).
+>
+> - The host decides what's lazy, and the key in its table is the engine's only name.
+> - Engines declare `requires`, with `external()` references that `<LinkToExternal>`
+>   and the router service accept.
+> - `host` and `host-compat` both run this way and pass.
+> - Not converted: blog's own demo app, which doesn't start on this branch, and
+>   `suite/`, which still uses the Vite plugin. The rest of this README describes
+>   `spike/no-compat-host`.
+
 What a v2 engine and its runtime need so that an app runs them without
 `@embroider/compat`, and so that a compat app can run the same engines during
 a migration. Tested on ember-source 7.5.0, @embroider/core 4.6.10,

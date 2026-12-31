@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "keywords": [
-    "ember-addon",
-    "ember-engine"
+    "ember-addon"
   ],
   "exports": {
     "./engine": {

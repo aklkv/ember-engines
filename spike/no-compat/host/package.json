@@ -21,6 +21,7 @@
     "@rollup/plugin-babel": "^7.1.0",
     "babel-plugin-ember-template-compilation": "^4.0.1",
     "blog": "workspace:*",
+    "comments": "workspace:*",
     "decorator-transforms": "^2.4.0",
     "ember-engines-runtime": "workspace:*",
     "ember-qunit": "^9.1.0",

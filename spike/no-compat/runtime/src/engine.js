@@ -63,7 +63,7 @@ class ContractEngineInstance extends EngineInstance {
 
     let parent = getEngineParent(this);
     let provided = parent.base.engines?.[name]?.dependencies ?? {};
-    let required = this.base.dependencies ?? {};
+    let required = this.base.requires ?? this.base.dependencies ?? {};
     let hostNames = serviceMap(provided.services);
     let services = [];
 
@@ -107,8 +107,13 @@ class ContractEngineInstance extends EngineInstance {
     }
   }
 
-  // The name ember-engines uses, which v1 code may call.
+  // The name ember-engines uses, which v1 code may call. Takes a name or a
+  // reference from `external()`.
   _getExternalRoute(local) {
+    if (typeof local === 'object') {
+      let declared = Object.entries(this.base.requires.externalRoutes);
+      local = declared.find(([, reference]) => reference === local)?.[0];
+    }
     let route = this._externalRoutes[local];
     if (!route) {
       throw new Error(`The external route ${local} does not exist`);

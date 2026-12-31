@@ -11,6 +11,14 @@
       "workspace-source": "./src/engine.js",
       "default": "./dist/engine.js"
     },
+    "./define-engines": {
+      "workspace-source": "./src/define-engines.js",
+      "default": "./dist/define-engines.js"
+    },
+    "./external": {
+      "workspace-source": "./src/external.js",
+      "default": "./dist/external.js"
+    },
     "./components/link-to-external": {
       "workspace-source": "./src/components/link-to-external.gjs",
       "default": "./dist/components/link-to-external.js"

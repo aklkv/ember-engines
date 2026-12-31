@@ -1,7 +1,6 @@
 import { defineConfig, defaultClientConditions } from 'vite';
 import { assets, extensions, ember } from '@embroider/vite';
 import { babel } from '@rollup/plugin-babel';
-import { engines } from 'ember-engines-runtime/vite';
 
 // No classicEmberSupport(): the no-compat shape RFC 1174 proposes.
 export default defineConfig(({ command }) => ({
@@ -14,9 +13,6 @@ export default defineConfig(({ command }) => ({
       command === 'serve' ? ['workspace-source', ...defaultClientConditions] : defaultClientConditions,
   },
   plugins: [
-    // NO_ENGINE_REGISTRATION=1 shows what a strict-resolver app gets today:
-    // nothing registers lazy engines or their route maps.
-    engines({ disabled: Boolean(process.env.NO_ENGINE_REGISTRATION) }),
     // v2 addons' `public-assets`, such as an engine's images.
     // classicEmberSupport() includes it; without compat, add it by hand.
     assets(),

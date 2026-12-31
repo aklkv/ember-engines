@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "keywords": [
-    "ember-addon",
-    "ember-engine"
+    "ember-addon"
   ],
   "exports": {
     "./engine": {
@@ -41,10 +40,6 @@
     "version": 2,
     "type": "addon",
     "main": "addon-main.cjs",
-    "lazy-engine": true,
-    "implicit-modules": [
-      "./routes.js"
-    ],
     "public-assets": {
       "./public/images/badge.svg": "/blog/images/badge.svg"
     }

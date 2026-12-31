@@ -7,25 +7,18 @@ import loadInitializers from 'ember-load-initializers';
 // it, because they extend ember-engines-runtime/engine, which also registers
 // each engine's router service.
 import config from './config/environment.js';
+import defineTable from './engines.js';
 
-// Compat generates the engine bundles, route maps (implicit-modules) and
-// ui-kit's app-js services, so none of the no-compat wiring is here.
+// Called here, not in engines.js: compat's entrypoint imports that file and then
+// replaces the global list of lazy engines, which would drop these.
+const { engines, modules } = defineTable();
+
 export default class App extends Application {
   modulePrefix = config.modulePrefix;
-  Resolver = Resolver.withModules(compatModules);
+  Resolver = Resolver.withModules({ ...compatModules, ...modules });
 
   engines = {
-    blog: {
-      dependencies: {
-        services: ['session'],
-        externalRoutes: { home: 'account', item: 'item', other: 'blog-two' },
-      },
-    },
-    comments: {
-      dependencies: { services: ['session'], externalRoutes: { home: 'index' } },
-    },
-    shop: { dependencies: { services: ['session'] } },
-    widget: { dependencies: { services: ['session'] } },
+    ...engines,
     // A v1 engine, configured the same way.
     classic: {
       dependencies: { services: ['session'], externalRoutes: { home: 'index', blog: 'blog' } },

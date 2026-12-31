@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "keywords": [
-    "ember-addon",
-    "ember-engine"
+    "ember-addon"
   ],
   "exports": {
     "./engine": {
@@ -37,11 +36,7 @@
   "ember-addon": {
     "version": 2,
     "type": "addon",
-    "main": "addon-main.cjs",
-    "lazy-engine": true,
-    "implicit-modules": [
-      "./routes.js"
-    ]
+    "main": "addon-main.cjs"
   },
   "dependencies": {
     "@embroider/addon-shim": "^1.11.0",
